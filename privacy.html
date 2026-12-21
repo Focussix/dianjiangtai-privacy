@@ -43,8 +43,8 @@
   <section id="en" lang="en">
     <h1>Privacy Policy</h1>
     <div class="sub">
-      For the browser extension <b>Dianjiangtai</b> (store name: <b>Muster · PoE Trade Helper</b>)<br>
-      Effective date: November 10, 2026
+      For the browser extension <b>Dianjiangtai</b> (store name: <b>Muster · Path of Exile Trade Helper</b>)<br>
+      Effective date: December 21, 2026
     </div>
 
     <div class="box">
@@ -78,6 +78,8 @@
         <li>This extension does <b>not</b> request the <code>storage</code> permission. Preferences live in the trade site's own <code>localStorage</code> (keys prefixed with <code>dj.</code>), containing only toggles and modes, no personal information.</li>
         <li><code>https://poe.game.qq.com/*</code> and <code>https://*.pathofexile.com/*</code> — the panel is injected only on the official Chinese and international trade sites. The extension does not run on any other website.</li>
         <li><code>https://dianjiangtai-update.app.workbuddy.host/*</code> — used only to read a plain-text version number file (<code>version.txt</code>) so the panel can show a "new version available" hint. No data is sent; it is a single GET request.</li>
+        <li><code>https://pobb.in/*</code> and <code>https://pob.codes/*</code> — read only when you paste a public POB share link to import a build. Nothing about your account or gear is uploaded.</li>
+        <li><code>cookies</code> — only when you click "Copy login Cookie" are the poe.game.qq.com login cookies (including HttpOnly) read and copied to your clipboard. No click, no read; nothing is uploaded or logged. A former "Export to POB" feature that uploaded character gear and passives to a third party over plain HTTP was removed in version 1.68.418.</li>
       </ul>
     </div>
 
@@ -121,7 +123,7 @@
   <!-- ============================ 中文 ============================ -->
   <section id="zh" lang="zh-CN">
     <h1>点将台 · 隐私政策</h1>
-    <div class="sub">适用于浏览器扩展「点将台 · PoE 交易市集助手」　生效日期：2026 年 11 月 10 日</div>
+    <div class="sub">适用于浏览器扩展「点将台 · 流放之路 PoE 市集助手」　生效日期：2026 年 12 月 21 日</div>
 
     <div class="box">
       <p><b class="hl">一句话结论：本扩展不收集、不上传、不出售你的任何个人信息。</b></p>
@@ -154,6 +156,8 @@
         <li>本扩展<b>不申请</b> <code>storage</code> 权限。偏好设置直接存在市集站点自己的 <code>localStorage</code> 里（键名以 <code>dj.</code> 开头），内容只有开关与档位，不含任何个人信息。</li>
         <li><code>https://poe.game.qq.com/*</code>、<code>https://*.pathofexile.com/*</code> —— 扩展只在国服与国际服的交易市集页面注入面板，不在其他网站运行。</li>
         <li><code>https://dianjiangtai-update.app.workbuddy.host/*</code> —— 仅用于读取一个纯文本版本号文件（<code>version.txt</code>），以便在面板角落提示「有新版本」。不发送任何数据，只做一次 GET 请求。</li>
+        <li><code>https://pobb.in/*</code> 与 <code>https://pob.codes/*</code> —— 只在你粘贴公开的 POB 分享链接导入配装时读取，不上传你的账号或装备信息。</li>
+        <li><code>cookies</code> —— 只在你点「复制登录 Cookie」时，读取国服 poe.game.qq.com 的登录 Cookie（含 HttpOnly）并复制到剪贴板。不点不读，不外传、不记录。原「导出 POB」会把角色装备与天赋明文上传第三方，已于 1.68.418 版移除。</li>
       </ul>
     </div>
 
