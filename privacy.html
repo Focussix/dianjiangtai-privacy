@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="https://gicp.fun/s/gfy3ko/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Dianjiangtai / 点将台</title>
 <style>
@@ -44,30 +45,32 @@
     <h1>Privacy Policy</h1>
     <div class="sub">
       For the browser extension <b>Dianjiangtai</b> (store name: <b>Muster · Path of Exile Trade Helper</b>)<br>
-      Effective date: December 21, 2026
+      Effective date: December 29, 2026
     </div>
 
     <div class="box">
       <p><b class="hl">In one line: this extension does not collect, upload, or sell any of your personal information.</b></p>
-      <p>No account system, no analytics, no ads, no third-party tracking scripts. All settings stay in your own browser.</p>
+      <p>No account system, no ads, no third-party tracking scripts. All settings stay in your own browser. The only outbound data is one <b>anonymous usage record</b> (since 1.68.427), containing no identity information — see section 5.</p>
     </div>
 
     <h2>1. What the extension does</h2>
-    <p>Dianjiangtai is a helper tool that runs on the official Path of Exile trade site. It translates the stat filter panel into Chinese, shows stat tiers (T1, T2, ...), flattens the nested item type picker into one level, and provides a unique item list. It works only inside the trade page.</p>
+    <p>Dianjiangtai is a helper tool that runs on the official Path of Exile trade sites (Path of Exile 1 and Path of Exile 2, Chinese and international servers). It translates the stat filter panel into Chinese, shows stat tiers (T1, T2, ...), flattens the nested item type picker into one level, provides a unique item list, adds exchange-rate and item-card annotations, and offers favorites and public POB-link import. On poe.ninja pages it also provides a local Simplified Chinese text-replacement helper controlled by a separate toggle.</p>
 
     <h2>2. What page content the extension reads</h2>
-    <p>To work, the extension must read content that is <b>already publicly visible</b> on the trade page, including:</p>
+    <p>To work, the extension must read content that is <b>already publicly visible</b> on the trade page or poe.ninja page, including:</p>
     <ul>
       <li>option names and ids of the stat filter panel (to display Chinese names and tier labels);</li>
       <li>the current control structure of the search filter area (to relocate controls into the panel);</li>
-      <li>item names and property text in search results (for name recognition highlighting).</li>
+      <li>item names and property text in search results (for name recognition highlighting and annotations);</li>
+      <li>on poe.ninja, visible text nodes locally replaced with Simplified Chinese terms from the bundled dictionary; the English original is kept in the hover title.</li>
     </ul>
     <p>This content is processed <b>only in your browser's memory</b>. It is never sent to any server and never written to remote storage.</p>
 
     <h2>3. What the extension stores</h2>
     <p>The extension stores your preferences <b>locally</b>, for example: feature toggle states, UI language mode, collapsed section states, whether to show the English original text, and the time of the last update check.</p>
     <ul>
-      <li>Stored in the local storage (<code>localStorage</code>) that the browser provides for the trade site. Keys are prefixed with <code>dj.</code>. Not uploaded, not encrypted-in-transit, not synced across devices.</li>
+      <li>Preferences and favorites are stored in the local storage (<code>localStorage</code>) that the browser provides for the trade site. Keys are prefixed with <code>dj.</code>. Not uploaded, not encrypted-in-transit, not synced across devices.</li>
+      <li>A small subset — interface language and feature on/off switches — is mirrored in <code>chrome.storage.local</code> only so the trade page and the poe.ninja helper script use the same settings; this stays on your device and is not uploaded or synced.</li>
       <li>Contains no personally identifiable information.</li>
       <li>Removed when you uninstall the extension or clear its data. We can neither access nor recover it.</li>
     </ul>
@@ -75,21 +78,29 @@
     <h2>4. Permissions and their purpose</h2>
     <div class="box">
       <ul>
-        <li>This extension does <b>not</b> request the <code>storage</code> permission. Preferences live in the trade site's own <code>localStorage</code> (keys prefixed with <code>dj.</code>), containing only toggles and modes, no personal information.</li>
-        <li><code>https://poe.game.qq.com/*</code> and <code>https://*.pathofexile.com/*</code> — the panel is injected only on the official Chinese and international trade sites. The extension does not run on any other website.</li>
-        <li><code>https://dianjiangtai-update.app.workbuddy.host/*</code> — used only to read a plain-text version number file (<code>version.txt</code>) so the panel can show a "new version available" hint. No data is sent; it is a single GET request.</li>
+        <li><code>storage</code> — used only for <code>chrome.storage.local</code> to share interface language and feature toggles between the trade-page content script and the local poe.ninja translation content script. Stores only local toggles, no account, character, trade or browsing data, and nothing is synced to a server.</li>
+        <li><code>https://poe.game.qq.com/*</code>, <code>https://*.pathofexile.com/*</code>, <code>https://pathofexile2.com/*</code> and <code>https://*.pathofexile2.com/*</code> — the helper UI runs only on official trade pages (the <code>/trade*</code> paths). <code>poe.game.qq.com/*</code> is also needed for the user-triggered “Copy login Cookie” action described below.</li>
+        <li><code>https://poe.ninja/*</code> and <code>https://www.poe.ninja/*</code> — local Simplified Chinese text replacement only; the dictionary is bundled in the extension, no page data or builds are read or uploaded, and no network requests are made by this content script.</li>
+        <li><code>https://dianjiangtai-fx-20261228.oss-cn-hongkong.aliyuncs.com/*</code> — read-only access to public files: version number (<code>version.txt</code>), release notices, the most recent two announcements, and public exchange rates (<code>fx.json</code>). No account, character name or search content is sent.</li>
+        <li><code>https://dianjiafx-daily-sifvpotucx.cn-hongkong.fcapp.run/*</code> — used for the anonymous usage stats described in section 5 (since 1.68.572, stored in the developer's Alibaba Cloud private bucket), and for the feedback / feature-request / admin APIs called by the web pages (since 1.68.572). The update notes, feedback, feature-request, admin and privacy pages themselves are static pages hosted by Oray Peanut Shell Drop at <code>https://gicp.fun/s/gfy3ko/</code> (since 1.68.576). No account, character name or search content is sent by the extension.</li>
         <li><code>https://pobb.in/*</code> and <code>https://pob.codes/*</code> — read only when you paste a public POB share link to import a build. Nothing about your account or gear is uploaded.</li>
         <li><code>cookies</code> — only when you click "Copy login Cookie" are the poe.game.qq.com login cookies (including HttpOnly) read and copied to your clipboard. No click, no read; nothing is uploaded or logged. A former "Export to POB" feature that uploaded character gear and passives to a third party over plain HTTP was removed in version 1.68.418.</li>
+        <li><code>offscreen</code> — retained only for a legacy background relay document whose hard-coded allow-list accepts only URLs under our own former REST domain <code>dianjiangtai-update.app.workbuddy.host/.cloud/database/rest/</code>. Current versions send all update, exchange-rate and statistics requests directly over HTTPS to the Alibaba Cloud hosts above, so this document is not invoked during normal use. It cannot access other domains, read page content or monitor browsing, and no data is collected or uploaded through it.</li>
       </ul>
     </div>
 
     <h2>5. Network requests</h2>
-    <p>Apart from loading dictionary and image files bundled inside the package, the extension makes exactly one request, on "check for update", to fetch a version number text such as <code>1.2.3</code>.</p>
-    <p>That request is served by the extension's own server, which may keep regular access logs (IP address, browser User-Agent, timestamp). These logs are used only for troubleshooting and visit counting, are <b>not linked to any account or personal identity</b>, and are not used for advertising or profiling.</p>
+    <p>Apart from loading dictionary and image files bundled inside the package, the extension makes these requests:</p>
+    <ul>
+      <li><b>Update check and public data</b>: fetch a version number text such as <code>1.2.3</code>, plus public release notices, announcements and exchange-rate JSON from our own public storage bucket. The rate file is cached for 24 hours; update checks run at most every 6 hours or when you click the version badge.</li>
+      <li><b>Anonymous usage stats</b> (since 1.68.427, at most one record per device per day): only five dimensions are sent — install channel (store / netdisk / direct), extension version, Path of Exile 1 or 2, CN or international server, and interface language. A locally generated random identifier is included only to deduplicate per day. <b>No account, cookie, character name, search term, trade data, or anything that can identify you</b> is sent. The data is used solely to count usage by channel, version, and site, never for advertising or profiling, and can be switched off under “Records &amp; stats” in the settings panel.</li>
+      <li><b>User-triggered only</b>: a public pobb.in / pob.codes payload is fetched only when you paste a share link into POB import; clicking “Copy login Cookie” reads the <code>poe.game.qq.com</code> login cookie and copies it to your clipboard without sending it anywhere.</li>
+    </ul>
+    <p>These requests are served by the extension's own server, which may keep regular access logs (IP address, browser User-Agent, timestamp). These logs are used only for troubleshooting and visit counting, and are <b>not linked to any account or personal identity</b>.</p>
     <p>The extension does <b>not</b> download or execute any remote code. All logic is bundled in the installation package.</p>
 
     <h2>6. Sharing with third parties</h2>
-    <p>None. We do not sell, rent, or otherwise provide your data to third parties, because no data is collected in the first place.</p>
+    <p>None. We do not sell, rent, or otherwise provide your information to third parties. The only outbound data is the anonymous usage stats in section 5, sent solely to this extension's own server and never to third parties.</p>
     <div class="box">
       <p><b>Limited Use compliance.</b> This extension follows the Chrome Web Store Limited Use requirements:</p>
       <ul>
@@ -97,14 +108,15 @@
         <li>User data is <b>not</b> used or transferred for purposes unrelated to the extension's single purpose;</li>
         <li>User data is <b>not</b> used or transferred to determine creditworthiness or for lending purposes.</li>
       </ul>
-      <p>The extension collects no user data at all, so none of these cases can occur.</p>
+      <p>The extension collects only the anonymous usage stats in section 5, which contain no personal identity, so none of these cases can occur.</p>
     </div>
 
     <h2>7. Your choices</h2>
     <ul>
       <li>Turn off any feature toggle in the panel at any time; the corresponding logic stops running.</li>
+      <li>Set "Anonymous usage stats" to Off under "Records & stats" in the management panel to stop reporting.</li>
       <li>Disable or uninstall the extension from your browser's extension manager at any time.</li>
-      <li>Clear the extension's data to delete all local settings.</li>
+      <li>Clear the extension's data to delete all local settings, including the anonymous identifier.</li>
     </ul>
 
     <h2>8. Children's privacy</h2>
@@ -123,29 +135,31 @@
   <!-- ============================ 中文 ============================ -->
   <section id="zh" lang="zh-CN">
     <h1>点将台 · 隐私政策</h1>
-    <div class="sub">适用于浏览器扩展「点将台 · 流放之路 PoE 市集助手」　生效日期：2026 年 12 月 21 日</div>
+    <div class="sub">适用于浏览器扩展「点将台 · 流放之路 PoE 市集助手」　生效日期：2026 年 12 月 29 日</div>
 
     <div class="box">
       <p><b class="hl">一句话结论：本扩展不收集、不上传、不出售你的任何个人信息。</b></p>
-      <p>没有账号体系，没有统计埋点，没有广告，没有第三方追踪脚本。所有设置只存在你自己的浏览器里。</p>
+      <p>没有账号体系，没有广告，没有第三方追踪脚本。所有设置只存在你自己的浏览器里。唯一会向外部发送的是一条<b>匿名使用统计</b>（1.68.427 起），不含任何身份信息，详见第五节。</p>
     </div>
 
     <h2>一、扩展是做什么的</h2>
-    <p>点将台是一个在《流放之路》官方交易市集页面上运行的辅助工具，帮玩家把词缀面板转成中文、显示词缀等级（T 级）、平铺物品类型、列出传奇清单等。它只在市集页面内工作。</p>
+    <p>点将台是一个在《流放之路》官方交易市集（一代 / 二代、国服 / 国际服）上运行的辅助工具，帮玩家把词缀面板转成中文、显示词缀等级（T 级）、平铺物品类型、列出传奇清单，并提供收藏夹、POB 公开分享链接导入与价格 / 汇率标注。在 poe.ninja 页面上，它另提供一个由独立开关控制的本地简体中文文字替换助手。</p>
 
     <h2>二、扩展会读取哪些页面内容</h2>
-    <p>扩展需要读取市集页面上<b>已公开显示</b>的内容才能工作，包括：</p>
+    <p>扩展需要读取市集页面或 poe.ninja 页面上<b>已公开显示</b>的内容才能工作，包括：</p>
     <ul>
       <li>词缀筛选面板里的选项名称与编号（用于显示中文和 T 级）；</li>
       <li>搜索条件区域当前的控件结构（用于把控件挪到面板里）；</li>
-      <li>物品搜索结果里的物品名称与属性文本（用于名称识别高亮）。</li>
+      <li>物品搜索结果里的物品名称与属性文本（用于名称识别高亮与标注）；</li>
+      <li>poe.ninja 页面上可见的文字节点（仅用包内词典做本地简体中文替换，英文原文保留在悬停提示里）。</li>
     </ul>
     <p>这些内容<b>只在你的浏览器内存中处理</b>，不发送到任何服务器，也不写入任何远程存储。</p>
 
     <h2>三、扩展保存了什么</h2>
     <p>扩展在<b>本机</b>保存你的偏好设置，例如：功能开关状态、界面语言档位、面板折叠状态、是否显示英文对照、上次检查更新的时间。</p>
     <ul>
-      <li>这些数据存放在浏览器为市集站点提供的本地存储（<code>localStorage</code>）里，键名统一以 <code>dj.</code> 开头，不加密上传、不跨设备同步；</li>
+      <li>偏好设置与收藏存放在浏览器为市集站点提供的本地存储（<code>localStorage</code>）里，键名统一以 <code>dj.</code> 开头，不上传、不跨设备同步；</li>
+      <li>其中界面语言与功能开关会额外镜像到 <code>chrome.storage.local</code>，只用于交易页与 poe.ninja 辅助脚本实时同步设置；只存在本机，不上传、不同步；</li>
       <li>不包含任何可识别个人身份的信息；</li>
       <li>卸载扩展或清除扩展数据后即被删除。我们无法访问、也无法恢复。</li>
     </ul>
@@ -153,21 +167,29 @@
     <h2>四、各项权限的用途</h2>
     <div class="box">
       <ul>
-        <li>本扩展<b>不申请</b> <code>storage</code> 权限。偏好设置直接存在市集站点自己的 <code>localStorage</code> 里（键名以 <code>dj.</code> 开头），内容只有开关与档位，不含任何个人信息。</li>
-        <li><code>https://poe.game.qq.com/*</code>、<code>https://*.pathofexile.com/*</code> —— 扩展只在国服与国际服的交易市集页面注入面板，不在其他网站运行。</li>
-        <li><code>https://dianjiangtai-update.app.workbuddy.host/*</code> —— 仅用于读取一个纯文本版本号文件（<code>version.txt</code>），以便在面板角落提示「有新版本」。不发送任何数据，只做一次 GET 请求。</li>
-        <li><code>https://pobb.in/*</code> 与 <code>https://pob.codes/*</code> —— 只在你粘贴公开的 POB 分享链接导入配装时读取，不上传你的账号或装备信息。</li>
-        <li><code>cookies</code> —— 只在你点「复制登录 Cookie」时，读取国服 poe.game.qq.com 的登录 Cookie（含 HttpOnly）并复制到剪贴板。不点不读，不外传、不记录。原「导出 POB」会把角色装备与天赋明文上传第三方，已于 1.68.418 版移除。</li>
+        <li><code>storage</code> —— 只在 <code>chrome.storage.local</code> 里保存界面语言与功能开关，供交易页内容脚本与 poe.ninja 本地翻译脚本同步设置；只存本机开关，不含账号、角色、交易或浏览数据，不同步到服务器。</li>
+        <li><code>https://poe.game.qq.com/*</code>、<code>https://*.pathofexile.com/*</code>、<code>https://pathofexile2.com/*</code>、<code>https://*.pathofexile2.com/*</code> —— 扩展只在官方交易市集页面（<code>/trade*</code> 路径）注入辅助界面；<code>poe.game.qq.com/*</code> 同时用于下面所述的用户主动「复制登录 Cookie」操作。</li>
+        <li><code>https://poe.ninja/*</code>、<code>https://www.poe.ninja/*</code> —— 只做本地简体中文文字替换；词典随包分发，不读取或上传页面内容与配装，不发任何网络请求。</li>
+        <li><code>https://dianjiangtai-fx-20261228.oss-cn-hongkong.aliyuncs.com/*</code> —— 只读公开文件：版本号（<code>version.txt</code>）、版本提示与最近两条更新公告、公开汇率（<code>fx.json</code>）；不发送账号、角色名或搜索内容。</li>
+        <li><code>https://dianjiafx-daily-sifvpotucx.cn-hongkong.fcapp.run/*</code> —— 用于上报第五节的匿名使用统计（1.68.572 起存入开发者自己的阿里云私有存储桶），以及说明站网页发起的反馈、需求提交与管理后台接口（1.68.572 起）；更新说明、问题反馈、需求提交、管理后台与隐私页本身是由贝锐花生壳 Drop 托管的静态页面，浏览器访问地址为 <code>https://gicp.fun/s/gfy3ko/</code>（1.68.576 起）；扩展本身不发送账号、角色名或搜索内容。</li>
+        <li><code>https://pobb.in/*</code> 与 <code>https://pob.codes/*</code> —— 只在用户主动粘贴公开的 POB 分享链接导入配装时读取对应公开分享码，不上传账号或装备信息。</li>
+        <li><code>cookies</code> —— 只在用户点「复制登录 Cookie」时，读取国服 poe.game.qq.com 的登录 Cookie（含 HttpOnly）并复制到剪贴板。不点不读，不外传、不记录。原「导出 POB」会把角色装备与天赋明文上传第三方，已于 1.68.418 版移除。</li>
+        <li><code>offscreen</code> —— 只为旧版后台中转隐藏页保留：其写死的白名单只接受旧自域名 <code>dianjiangtai-update.app.workbuddy.host/.cloud/database/rest/</code> 下的地址。当前版本的更新、汇率与匿名统计请求都已直接 HTTPS 发往上面的阿里云域名，正常使用不会创建或调用这个隐藏页。它不能访问其它域名、不读取页面内容、不监控浏览行为，也不通过它采集或上传任何数据。</li>
       </ul>
     </div>
 
     <h2>五、网络请求说明</h2>
-    <p>除加载扩展自身打包在内部的词典与图片文件外，本扩展只在「检查更新」时发起一次请求，取回形如 <code>1.2.3</code> 的版本号文本。</p>
-    <p>该请求由扩展的服务器承担，服务器可能按常规记录访问日志（IP 地址、浏览器 User-Agent、时间）。这些日志仅用于排查故障与统计访问量，<b>不与任何账号或个人身份关联</b>，也不用于广告或用户画像。</p>
+    <p>除加载扩展自身打包在内部的词典与图片文件外，本扩展发起以下几类请求：</p>
+    <ul>
+      <li><b>更新与公开数据</b>：从我们自己的公开存储桶取回形如 <code>1.2.3</code> 的版本号文本、版本提示、最近更新公告与公开汇率 JSON；汇率文件本地缓存 24 小时，更新检查最多每 6 小时一次或用户点版本号时触发；</li>
+      <li><b>匿名使用统计</b>（1.68.427 起，每台设备每天最多一条）：仅发送五个维度——安装渠道（商店 / 网盘 / 直接发包）、扩展版本号、当前是流放 1 还是流放 2、国服还是国际服、界面语言；另附一个本地随机生成的匿名编号，用于按天去重，<b>不含账号、Cookie、角色名、搜索词、交易记录，也不含任何可定位到你的信息</b>。数据只用于统计各渠道、各版本、各站点的使用人数，不用于广告或用户画像，可在管理面板「记录与统计」里关闭；</li>
+      <li><b>仅用户主动触发</b>：粘贴 pobb.in / pob.codes 分享链接到 POB 导入时才读取对应公开分享码；点「复制登录 Cookie」时才读取 <code>poe.game.qq.com</code> 登录 Cookie 并只复制到剪贴板，不发送到任何服务器。</li>
+    </ul>
+    <p>这些请求由扩展的服务器承担，服务器可能按常规记录访问日志（IP 地址、浏览器 User-Agent、时间）。这些日志仅用于排查故障与统计访问量，<b>不与任何账号或个人身份关联</b>。</p>
     <p>扩展<b>不会</b>下载或执行任何远程代码；所有逻辑都打包在安装包内。</p>
 
     <h2>六、与第三方共享</h2>
-    <p>不共享。我们不出售、不出租、不以任何形式向第三方提供你的数据，因为本来就没有收集。</p>
+    <p>不共享。我们不出售、不出租、不以任何形式向第三方提供你的信息。唯一的对外发送是第五节的匿名使用统计，且只发送到本扩展自己的服务器，不提供给第三方。</p>
     <div class="box">
       <p><b>Limited Use（有限使用）合规声明</b>：本扩展遵守 Chrome 应用商店的有限使用要求——</p>
       <ul>
@@ -175,14 +197,15 @@
         <li>不将用户数据用于与本扩展单一用途无关的目的；</li>
         <li>不将用户数据用于信用评估或借贷相关决策。</li>
       </ul>
-      <p>本扩展不收集任何用户数据，上述情形均不会发生。</p>
+      <p>本扩展只收集第五节的匿名使用统计，不含个人身份信息，上述情形均不会发生。</p>
     </div>
 
     <h2>七、你的选择</h2>
     <ul>
       <li>可以在扩展面板里随时关闭任意功能开关，关闭后对应逻辑不再运行；</li>
+      <li>可以在管理面板「记录与统计」里把「匿名使用统计」设为关，关闭后不再上报；</li>
       <li>可以随时在浏览器扩展管理页停用或卸载扩展；</li>
-      <li>清除扩展数据即可删除全部本地设置。</li>
+      <li>清除扩展数据即可删除全部本地设置，包括匿名编号。</li>
     </ul>
 
     <h2>八、儿童隐私</h2>
