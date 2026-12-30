@@ -30,14 +30,18 @@
   .langbar a { text-decoration: none; padding: 4px 10px; border: 1px solid #3a3120; border-radius: 6px; }
   .langbar a:hover { background: #1d1810; }
   .split { border: 0; border-top: 1px solid #2a2318; margin: 52px 0 40px; }
+  .langbar .on { color: #ffe9b0; border-color: #8a6d33; background: #2a2110; }
+  .langbar span { color: #8a7d63; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="langbar">
-    <a href="#en">English</a>
-    <a href="#zh" lang="zh-CN">中文</a>
+  <div class="langbar lang">
+    <span>Language：</span>
+    <a data-lang="zh" href="privacy.html#zh" lang="zh-CN">简体中文</a>
+    <a data-lang="tw" href="privacy.html#tw" lang="zh-Hant-TW">繁體中文</a>
+    <a data-lang="en" href="privacy.html#en">English</a>
   </div>
 
   <!-- ============================ English ============================ -->
@@ -45,7 +49,7 @@
     <h1>Privacy Policy</h1>
     <div class="sub">
       For the browser extension <b>Dianjiangtai</b> (store name: <b>Muster · Path of Exile Trade Helper</b>)<br>
-      Effective date: December 29, 2026
+      Effective date: December 30, 2026
     </div>
 
     <div class="box">
@@ -85,7 +89,6 @@
         <li><code>https://dianjiafx-daily-sifvpotucx.cn-hongkong.fcapp.run/*</code> — used for the anonymous usage stats described in section 5 (since 1.68.572, stored in the developer's Alibaba Cloud private bucket), and for the feedback / feature-request / admin APIs called by the web pages (since 1.68.572). The update notes, feedback, feature-request, admin and privacy pages themselves are static pages hosted by Oray Peanut Shell Drop at <code>https://gicp.fun/s/gfy3ko/</code> (since 1.68.576). No account, character name or search content is sent by the extension.</li>
         <li><code>https://pobb.in/*</code> and <code>https://pob.codes/*</code> — read only when you paste a public POB share link to import a build. Nothing about your account or gear is uploaded.</li>
         <li><code>cookies</code> — only when you click "Copy login Cookie" are the poe.game.qq.com login cookies (including HttpOnly) read and copied to your clipboard. No click, no read; nothing is uploaded or logged. A former "Export to POB" feature that uploaded character gear and passives to a third party over plain HTTP was removed in version 1.68.418.</li>
-        <li><code>offscreen</code> — retained only for a legacy background relay document whose hard-coded allow-list accepts only URLs under our own former REST domain <code>dianjiangtai-update.app.workbuddy.host/.cloud/database/rest/</code>. Current versions send all update, exchange-rate and statistics requests directly over HTTPS to the Alibaba Cloud hosts above, so this document is not invoked during normal use. It cannot access other domains, read page content or monitor browsing, and no data is collected or uploaded through it.</li>
       </ul>
     </div>
 
@@ -102,7 +105,7 @@
     <h2>6. Sharing with third parties</h2>
     <p>None. We do not sell, rent, or otherwise provide your information to third parties. The only outbound data is the anonymous usage stats in section 5, sent solely to this extension's own server and never to third parties.</p>
     <div class="box">
-      <p><b>Limited Use compliance.</b> This extension follows the Chrome Web Store Limited Use requirements:</p>
+      <p><b>Limited Use compliance.</b> This extension follows the Chrome Web Store and Microsoft Edge Add-ons Limited Use requirements:</p>
       <ul>
         <li>User data is <b>not</b> sold or transferred to third parties outside of approved use cases;</li>
         <li>User data is <b>not</b> used or transferred for purposes unrelated to the extension's single purpose;</li>
@@ -135,7 +138,7 @@
   <!-- ============================ 中文 ============================ -->
   <section id="zh" lang="zh-CN">
     <h1>点将台 · 隐私政策</h1>
-    <div class="sub">适用于浏览器扩展「点将台 · 流放之路 PoE 市集助手」　生效日期：2026 年 12 月 29 日</div>
+    <div class="sub">适用于浏览器扩展「点将台 · 流放之路 PoE 市集助手」　生效日期：2026 年 12 月 30 日</div>
 
     <div class="box">
       <p><b class="hl">一句话结论：本扩展不收集、不上传、不出售你的任何个人信息。</b></p>
@@ -174,7 +177,6 @@
         <li><code>https://dianjiafx-daily-sifvpotucx.cn-hongkong.fcapp.run/*</code> —— 用于上报第五节的匿名使用统计（1.68.572 起存入开发者自己的阿里云私有存储桶），以及说明站网页发起的反馈、需求提交与管理后台接口（1.68.572 起）；更新说明、问题反馈、需求提交、管理后台与隐私页本身是由贝锐花生壳 Drop 托管的静态页面，浏览器访问地址为 <code>https://gicp.fun/s/gfy3ko/</code>（1.68.576 起）；扩展本身不发送账号、角色名或搜索内容。</li>
         <li><code>https://pobb.in/*</code> 与 <code>https://pob.codes/*</code> —— 只在用户主动粘贴公开的 POB 分享链接导入配装时读取对应公开分享码，不上传账号或装备信息。</li>
         <li><code>cookies</code> —— 只在用户点「复制登录 Cookie」时，读取国服 poe.game.qq.com 的登录 Cookie（含 HttpOnly）并复制到剪贴板。不点不读，不外传、不记录。原「导出 POB」会把角色装备与天赋明文上传第三方，已于 1.68.418 版移除。</li>
-        <li><code>offscreen</code> —— 只为旧版后台中转隐藏页保留：其写死的白名单只接受旧自域名 <code>dianjiangtai-update.app.workbuddy.host/.cloud/database/rest/</code> 下的地址。当前版本的更新、汇率与匿名统计请求都已直接 HTTPS 发往上面的阿里云域名，正常使用不会创建或调用这个隐藏页。它不能访问其它域名、不读取页面内容、不监控浏览行为，也不通过它采集或上传任何数据。</li>
       </ul>
     </div>
 
@@ -191,7 +193,7 @@
     <h2>六、与第三方共享</h2>
     <p>不共享。我们不出售、不出租、不以任何形式向第三方提供你的信息。唯一的对外发送是第五节的匿名使用统计，且只发送到本扩展自己的服务器，不提供给第三方。</p>
     <div class="box">
-      <p><b>Limited Use（有限使用）合规声明</b>：本扩展遵守 Chrome 应用商店的有限使用要求——</p>
+      <p><b>Limited Use（有限使用）合规声明</b>：本扩展遵守 Chrome 应用商店与 Microsoft Edge 加载项商店的有限使用要求——</p>
       <ul>
         <li>不出售用户数据，也不在获批用途之外向第三方转移用户数据；</li>
         <li>不将用户数据用于与本扩展单一用途无关的目的；</li>
@@ -219,7 +221,97 @@
     <p>本扩展与 Grinding Gear Games、腾讯游戏均无隶属关系。「流放之路」「Path of Exile」为各自权利人的商标，此处仅用于说明适用场景。</p>
   </section>
 
-  <div class="tip">本页面为扩展的官方隐私政策，中英双语同页，链接可直接用于 Microsoft Edge 加载项商店与 Chrome 应用商店的隐私政策地址栏。<br>This page is the official privacy policy of the extension, in both English and Chinese, and its URL can be used directly in the privacy policy field of the Microsoft Edge Add-ons store and the Chrome Web Store.</div>
+  <hr class="split">
+
+  <!-- ============================ 繁體中文 ============================ -->
+  <section id="tw" lang="zh-Hant-TW">
+    <h1>點將台 · 隱私權政策</h1>
+    <div class="sub">適用於瀏覽器擴充功能「點將台 · 流亡黯道 PoE 交易市集助手」　生效日期：2026 年 12 月 30 日</div>
+
+    <div class="box">
+      <p><b class="hl">一句話結論：本擴充功能不收集、不上傳、不出售你的任何個人資訊。</b></p>
+      <p>沒有帳號系統，沒有廣告，沒有第三方追蹤腳本。所有設定只存在你自己的瀏覽器裡。唯一會對外送出的是一筆<b>匿名使用統計</b>（1.68.427 起），不含任何身分資訊，詳見第五節。</p>
+    </div>
+
+    <h2>一、擴充功能是做什麼的</h2>
+    <p>點將台是一個在《流亡黯道》官方交易市集（一代 / 二代、國服 / 國際服）上運行的輔助工具，幫玩家把詞綴面板轉成中文、顯示詞綴等級（T 級）、平鋪物品類型、列出傳奇清單，並提供收藏夾、POB 公開分享連結匯入與價格 / 匯率標註。在 poe.ninja 頁面上，它另外提供一個由獨立開關控制的本地簡體中文文字替換助手。</p>
+
+    <h2>二、擴充功能會讀取哪些頁面內容</h2>
+    <p>擴充功能需要讀取交易市集頁面或 poe.ninja 頁面上<b>已公開顯示</b>的內容才能運作，包括：</p>
+    <ul>
+      <li>詞綴篩選面板裡的選項名稱與編號（用於顯示中文和 T 級）；</li>
+      <li>搜尋條件區域目前的控制項結構（用於把控制項搬到面板裡）；</li>
+      <li>物品搜尋結果裡的物品名稱與屬性文字（用於名稱辨識高亮與標註）；</li>
+      <li>poe.ninja 頁面上可見的文字節點（僅用包內詞典做本地簡體中文替換，英文原文保留在游標停留提示裡）。</li>
+    </ul>
+    <p>這些內容<b>只在你的瀏覽器記憶體中處理</b>，不傳送到任何伺服器，也不寫入任何遠端儲存。</p>
+
+    <h2>三、擴充功能保存了什麼</h2>
+    <p>擴充功能在<b>本機</b>保存你的偏好設定，例如：功能開關狀態、介面語言檔位、面板收合狀態、是否顯示英文對照、上次檢查更新的時間。</p>
+    <ul>
+      <li>偏好設定與收藏存放在瀏覽器為交易市集站點提供的本機儲存（<code>localStorage</code>）裡，鍵名統一以 <code>dj.</code> 開頭，不上傳、不跨裝置同步；</li>
+      <li>其中介面語言與功能開關會額外鏡像到 <code>chrome.storage.local</code>，只用於交易頁與 poe.ninja 輔助腳本即時同步設定；只存在本機，不上傳、不同步；</li>
+      <li>不包含任何可辨識個人身分的資訊；</li>
+      <li>解除安裝擴充功能或清除擴充功能資料後即被刪除。我們無法存取、也無法還原。</li>
+    </ul>
+
+    <h2>四、各項權限的用途</h2>
+    <div class="box">
+      <ul>
+        <li><code>storage</code> —— 只在 <code>chrome.storage.local</code> 裡保存介面語言與功能開關，供交易頁內容腳本與 poe.ninja 本地翻譯腳本同步設定；只存本機開關，不含帳號、角色、交易或瀏覽資料，不同步到伺服器。</li>
+        <li><code>https://poe.game.qq.com/*</code>、<code>https://*.pathofexile.com/*</code>、<code>https://pathofexile2.com/*</code>、<code>https://*.pathofexile2.com/*</code> —— 擴充功能只在官方交易市集頁面（<code>/trade*</code> 路徑）注入輔助介面；<code>poe.game.qq.com/*</code> 同時用於下面所述使用者主動「複製登入 Cookie」操作。</li>
+        <li><code>https://poe.ninja/*</code>、<code>https://www.poe.ninja/*</code> —— 只做本地簡體中文文字替換；詞典隨包分發，不讀取或上傳頁面內容與配裝，不發任何網路請求。</li>
+        <li><code>https://dianjiangtai-fx-20261228.oss-cn-hongkong.aliyuncs.com/*</code> —— 唯讀公開檔案：版本號（<code>version.txt</code>）、版本提示與最近兩則更新公告、公開匯率（<code>fx.json</code>）；不送出帳號、角色名稱或搜尋內容。</li>
+        <li><code>https://dianjiafx-daily-sifvpotucx.cn-hongkong.fcapp.run/*</code> —— 用於上報第五節的匿名使用統計（1.68.572 起存入開發者自己的阿里雲私有儲存桶），以及說明站網頁發起的回報、需求建議與管理後台介面（1.68.572 起）；更新說明、回報問題、需求建議、管理後台與隱私頁本身是由貝銳花生殼 Drop 託管的靜態頁面，瀏覽器存取位址為 <code>https://gicp.fun/s/gfy3ko/</code>（1.68.576 起）；擴充功能本身不送出帳號、角色名稱或搜尋內容。</li>
+        <li><code>https://pobb.in/*</code> 與 <code>https://pob.codes/*</code> —— 只在使用者主動貼上公開的 POB 分享連結匯入配裝時讀取對應公開分享碼，不上傳帳號或裝備資訊。</li>
+        <li><code>cookies</code> —— 只在使用者點「複製登入 Cookie」時，讀取國服 poe.game.qq.com 的登入 Cookie（含 HttpOnly）並複製到剪貼簿。不點不讀，不對外傳送、不記錄。原「匯出 POB」會把角色裝備與天賦明文上傳第三方，已於 1.68.418 版移除。</li>
+      </ul>
+    </div>
+
+    <h2>五、網路請求說明</h2>
+    <p>除載入擴充功能自身打包在內部的詞典與圖片檔案外，本擴充功能會發起以下幾類請求：</p>
+    <ul>
+      <li><b>更新與公開資料</b>：從我們自己的公開儲存桶取回形如 <code>1.2.3</code> 的版本號文字、版本提示、最近更新公告與公開匯率 JSON；匯率檔案本地快取 24 小時，更新檢查最多每 6 小時一次或使用者點版本號時觸發；</li>
+      <li><b>匿名使用統計</b>（1.68.427 起，每台裝置每天最多一筆）：僅送出五個維度——安裝管道（商店 / 網路硬碟 / 直接發包）、擴充功能版本號、目前是流亡黯道 1 還是 2、國服還是國際服、介面語言；另附一個本地隨機產生的匿名編號，用於按天去重，<b>不含帳號、Cookie、角色名稱、搜尋字詞、交易紀錄，也不含任何可定位到你的資訊</b>。資料只用於統計各管道、各版本、各站點的使用人數，不用於廣告或使用者輪廓，可在管理面板「紀錄與統計」裡關閉；</li>
+      <li><b>僅使用者主動觸發</b>：貼上 pobb.in / pob.codes 分享連結到 POB 匯入時才讀取對應公開分享碼；點「複製登入 Cookie」時才讀取 <code>poe.game.qq.com</code> 登入 Cookie 並只複製到剪貼簿，不傳送到任何伺服器。</li>
+    </ul>
+    <p>這些請求由擴充功能自己的伺服器承擔，伺服器可能依一般慣例記錄存取日誌（IP 位址、瀏覽器 User-Agent、時間）。這些日誌僅用於排查故障與統計訪問量，<b>不與任何帳號或個人身分關聯</b>。</p>
+    <p>擴充功能<b>不會</b>下載或執行任何遠端程式碼；所有邏輯都打包在安裝包內。</p>
+
+    <h2>六、與第三方共享</h2>
+    <p>不共享。我們不出售、不出租、不以任何形式向第三方提供你的資訊。唯一的對外送出是第五節的匿名使用統計，且只送到本擴充功能自己的伺服器，不提供給第三方。</p>
+    <div class="box">
+      <p><b>Limited Use（有限使用）合規聲明</b>：本擴充功能遵守 Chrome 線上應用程式商店與 Microsoft Edge 擴充功能商店的有限使用要求——</p>
+      <ul>
+        <li>不出售使用者資料，也不在獲准用途之外向第三方轉移使用者資料；</li>
+        <li>不將使用者資料用於與本擴充功能單一用途無關的目的；</li>
+        <li>不將使用者資料用於信用評估或借貸相關決策。</li>
+      </ul>
+      <p>本擴充功能只收集第五節的匿名使用統計，不含個人身分資訊，上述情形均不會發生。</p>
+    </div>
+
+    <h2>七、你的選擇</h2>
+    <ul>
+      <li>可以在擴充功能面板裡隨時關閉任意功能開關，關閉後對應邏輯不再運行；</li>
+      <li>可以在管理面板「紀錄與統計」裡把「匿名使用統計」設為關，關閉後不再上報；</li>
+      <li>可以隨時在瀏覽器擴充功能管理頁停用或解除安裝擴充功能；</li>
+      <li>清除擴充功能資料即可刪除全部本機設定，包括匿名編號。</li>
+    </ul>
+
+    <h2>八、兒童隱私</h2>
+    <p>本擴充功能面向《流亡黯道》玩家，不針對兒童設計，也不會有意識地收集兒童資訊。</p>
+
+    <h2>九、政策變更</h2>
+    <p>若將來功能變化導致資料處理方式改變，本頁面會同步更新並修改頂端生效日期。重大變更會在擴充功能更新說明中提示。</p>
+
+    <h2>十、聯絡方式</h2>
+    <p>對本政策有疑問，可在擴充功能商店頁的「評論」區留言，或在採蘑菇論壇的擴充功能發布帖下回覆：<a href="https://www.caimogu.cc/post/2517714.html" target="_blank" rel="noopener">caimogu.cc/post/2517714.html</a></p>
+    <p>本擴充功能與 Grinding Gear Games、騰訊遊戲均無隸屬關係。「流亡黯道」「Path of Exile」為各自權利人的商標，此處僅用於說明適用情境。</p>
+  </section>
+
+  <div class="tip">本页面为扩展的官方隐私政策，简体中文 / 繁體中文 / English 同页，链接可直接用于 Microsoft Edge 加载项商店与 Chrome 应用商店的隐私政策地址栏。<br>This page is the official privacy policy of the extension, in English, Simplified Chinese and Traditional Chinese, and its URL can be used directly in the privacy policy field of the Microsoft Edge Add-ons store and the Chrome Web Store.</div>
 </div>
+<script>window.DJ_PAGE='privacy';</script>
+<script src="lang.js"></script>
 </body>
 </html>
